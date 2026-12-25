@@ -3,656 +3,347 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emiliano Rioja | Engineering for people and nature</title>
-<meta name="description" content="Portfolio of Emiliano Rioja Kuri Kassis, mechanical engineering student at the University of Toronto focused on sustainable energy, low-impact materials and engineering consulting.">
-<meta property="og:title" content="Emiliano Rioja | Engineering for people and nature">
-<meta property="og:description" content="Sustainable energy, low-impact materials, finite element analysis and client design projects.">
+<title>Emiliano Rioja, mechanical engineering portfolio</title>
+<meta name="claude:search" content="A mechanical engineering student's portfolio website where visitors touch the projects: pull on a 3D wind turbine blade, run a plug pull test, take a ten second dashboard test, read the full studies and ask questions about sustainability and engineering. A personal site and interactive resume in leaf green.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23BBD8A2'/%3E%3Cpath d='m11 11-5 5 5 5M21 11l5 5-5 5M6 16h20' fill='none' stroke='%2310332B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Emiliano Rioja Kuri Kassis, mechanical engineering student at the University of Toronto. Projects in sustainable energy, simulation and client design that you can touch and test.">
+<meta property="og:title" content="Emiliano Rioja, mechanical engineering portfolio">
+<meta property="og:description" content="Pull on a turbine blade, run a pull test, and ask me anything about sustainability and engineering.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --spruce:#10332B;  /* text and deep ground */
-  --pine:#1F5A47;    /* mid ridge, links */
-  --algae:#5E8F4A;   /* accent */
-  --ochre:#C4862A;   /* sun, results */
-  --mist:#EEF2EE;    /* page */
-  --paper:#F9FBF9;   /* raised surface */
-  --slate:#55707A;   /* secondary text */
-  --rule:#CBD6CF;
-  --display:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--mist);color:var(--spruce);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration-color:var(--algae);text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{text-decoration-color:var(--ochre)}
-:focus-visible{outline:3px solid var(--ochre);outline-offset:3px;border-radius:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-h1,h2,h3,h4{font-family:var(--display);margin:0}
-h2{font-weight:700;font-size:clamp(1.8rem,3.3vw,2.5rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:10px}
-h3{font-weight:600;font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
-.lede{color:#35584d;max-width:44em;margin:0 0 34px}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;font-stretch:75% 100%;src:url(fonts/instrument-sans-latin-standard-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-weight:200 800;src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:200 800;src:url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2");font-display:swap}
+/* Titles: Newsreader. Results: Newsreader italic in moss. Everything you read: Instrument Sans */
+:root{color-scheme:light;--ridge:#10332B;--ridge2:#1C4A3F;--leaf:#BBD8A2;--moss:#34702F;--mist:#F8FAF5;--fog:#EAF1E4;--soft:#465F57;--red:#A8321C;--line:rgba(16,51,43,.16);--ctl:rgba(16,51,43,.6);--ease:cubic-bezier(.22,1,.36,1);--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--mist);color:var(--ridge);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(34px,4.1vw,54px);line-height:1.04}
+h3{font-size:19px;line-height:28px;font-weight:600}
+b{font-weight:600}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.in{max-width:1240px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:500;text-decoration:none;background:var(--ridge);color:var(--mist);transition:background-color .18s var(--ease),transform .18s var(--ease)}
+.btn:hover{background:var(--ridge2)}.btn:active{transform:scale(.98)}
+.btn.two{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.two:hover{background:rgba(16,51,43,.08)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:44px;padding:0 16px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ctl);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.pick button:hover{background:rgba(16,51,43,.07)}
+.pick button[aria-pressed=true]{background:var(--ridge);color:var(--mist);box-shadow:none}
+/* views of one thing: a joined bar. Filters stay as separate buttons, quiz answers as rows */
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--fog);box-shadow:inset 0 0 0 1px var(--ctl);margin-bottom:20px}
+.tabs button{flex:1 1 auto;min-height:44px;padding:0 10px;border-radius:8px;text-align:center;font-weight:500;white-space:nowrap;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.tabs button:hover{background:rgba(16,51,43,.08)}.tabs button[aria-pressed=true]{background:var(--ridge);color:var(--mist)}
+.rows button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 0;border-top:1px solid var(--line);font-size:18px}.rows button:last-child{border-bottom:1px solid var(--line)}
+.rows button::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ctl);transition:box-shadow .2s var(--ease)}.rows button:hover::before{box-shadow:inset 0 0 0 4px var(--leaf),inset 0 0 0 5.5px var(--ctl)}.rows button[aria-pressed=true]::before{box-shadow:inset 0 0 0 7px var(--ridge)}
+.shot{border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+figcaption{font-size:14px;line-height:20px;color:var(--soft);margin-top:8px}
 
-/* sticky nav */
-.bar{position:sticky;top:0;z-index:20;background:rgba(238,242,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;min-height:60px;flex-wrap:wrap}
-.bar .name{font-family:var(--display);font-weight:700;font-size:1.08rem;text-decoration:none;white-space:nowrap}
-.bar nav{display:flex;gap:4px;font-size:.94rem;flex-wrap:wrap}
-.bar nav a{text-decoration:none;color:var(--slate);padding:6px 11px;border-radius:999px}
-.bar nav a:hover{color:var(--spruce);background:#e1e9e3}
-.bar nav a.on{color:var(--paper);background:var(--spruce)}
-.bar nav a.cv{color:var(--spruce);border:1.5px solid var(--spruce);font-weight:600;margin-left:6px}
-.bar nav a.cv:hover{background:var(--spruce);color:var(--paper)}
+header.bar{position:sticky;top:0;z-index:9;background:var(--leaf)}
+header.bar .in{display:flex;align-items:center;gap:4px 28px;min-height:64px}
+header.bar b{margin-right:auto;font-size:18px}header.bar a{text-decoration:none;font-size:16px;padding:12px 0;box-shadow:inset 0 -2px 0 transparent;transition:box-shadow .25s var(--ease)}header.bar a:hover,header.bar a[aria-current]{box-shadow:inset 0 -2px 0 var(--ridge)}header.bar a.cv{padding:7px 16px;border-radius:8px;font-weight:500;box-shadow:inset 0 0 0 1px var(--ctl);transition:background-color .2s var(--ease)}header.bar a.cv:hover{background:rgba(16,51,43,.08)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:linear-gradient(#F4F1E4 0%,#E6EEE6 55%,var(--mist) 100%)}
-.hero .wrap{position:relative;z-index:2;padding-top:64px;padding-bottom:300px}
-.hero h1{font-weight:700;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;letter-spacing:-.025em;max-width:14em;margin-bottom:24px}
-.hero p{font-size:1.2rem;max-width:36em;margin:0 0 28px;color:#234a3f}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;border:2px solid var(--spruce);background:transparent;color:var(--spruce);cursor:pointer;font-family:var(--body)}
-.btn.fill{background:var(--spruce);color:var(--paper)}
-.btn:hover{border-color:var(--algae)}
-.btn.fill:hover{background:#0a2620}
-.scape{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:340px;z-index:1}
-.scape .sun{fill:var(--ochre);opacity:.9;animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{transform:translateY(120px);opacity:0}to{transform:none;opacity:.9}}
-.spin{animation:spin 9s linear infinite;transform-origin:0 0}
-.spin.b{animation-duration:12s}.spin.c{animation-duration:7.5s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.layer{transition:transform .2s ease-out;will-change:transform}
+.hero{background:var(--leaf);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100vh - 64px);max-height:940px}
+.hero .say{align-self:center;padding:24px 32px 56px 0;position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,5vw,72px);line-height:1;letter-spacing:-.035em}
+.hero .who{font-size:20px;line-height:30px;margin:24px 0 0;max-width:27em}
+.hero .open{font-family:var(--serif);font-style:italic;font-size:21px;line-height:30px;margin:12px 0 28px;max-width:25em}
+.hero .proof{margin-top:20px;font-size:16px;line-height:24px;max-width:27em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+#stage{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;margin-right:calc((100vw - min(100vw,1240px))/-2 - 32px)}
+#stage.held{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+#stage .still{display:none}#stage.flat canvas,#stage.flat .knob{display:none}#stage.flat .still{display:block;position:absolute;inset:12% 8% auto 0;width:auto;border-radius:12px}
+.knob{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--mist);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(16,51,43,.24);opacity:0;transition:opacity .4s var(--ease);pointer-events:none;will-change:transform}
+.ready .knob{opacity:1}
+.knob::after{content:attr(data-say);position:absolute;top:62px;white-space:nowrap;font-weight:500;font-size:15px;line-height:24px;padding:0 10px;border-radius:8px;background:var(--mist);font-variant-numeric:tabular-nums}
+.panel{position:absolute;z-index:2;left:0;bottom:32px;width:360px;background:var(--mist);border-radius:16px;padding:20px;cursor:default;box-shadow:0 12px 32px rgba(16,51,43,.16)}
 
-/* facts strip */
-.facts{background:var(--spruce);color:var(--paper)}
-.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.facts div{padding:22px 22px 22px 0;border-right:1px solid rgba(255,255,255,.14);margin-right:22px}
-.facts div:last-child{border-right:0;margin-right:0}
-.facts b{display:block;font-family:var(--display);font-weight:600;font-size:1.02rem}
-.facts span{color:#b7cdc3;font-size:.92rem}
+.read{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 16px}
+.read div{font-size:14px;line-height:20px;color:var(--soft)}.read strong{display:block;height:32px;font-weight:500;font-size:26px;line-height:32px;color:var(--ridge);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.read small{font-size:15px;line-height:1;letter-spacing:0}
+.verdict{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.verdict .btn{width:100%;justify-content:center;min-height:44px;margin-top:12px}
+#verdict{display:block;min-height:24px;font-weight:600;line-height:24px;color:var(--moss)}#verdict[data-ok=false]{color:var(--red)}
+.link{text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.fine{font-size:14px;line-height:20px;color:var(--soft);margin-top:12px}
 
-section{padding:76px 0}
-section + section{border-top:1px solid var(--rule)}
+/* at a glance */
+.glance{background:var(--ridge);color:var(--mist);padding:72px 0;--line:rgba(248,250,245,.22);--ctl:rgba(248,250,245,.5);--soft:#B7CCC0}.glance :focus-visible,.end :focus-visible,.screen :focus-visible{outline-color:var(--leaf)}
+.glance .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px}
+.glance h2{font-size:clamp(30px,3.2vw,42px);margin-bottom:12px}.glance .in>div>p{color:var(--soft);margin-bottom:20px}
+.glance .pick button[aria-pressed=true]{background:var(--leaf);color:var(--ridge)}.glance .pick button:hover:not([aria-pressed=true]){background:rgba(255,255,255,.08)}
+#glance li{border-top:1px solid var(--line);background:var(--ridge)}#glance li:last-child{border-bottom:1px solid var(--line)}
+#glance a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:4px 24px;align-items:baseline;padding:14px 0;text-decoration:none;transition:color .3s var(--ease)}
+#glance b{font-family:var(--serif);font-weight:500;font-size:21px;line-height:28px;letter-spacing:-.01em}#glance span{font-size:16px;line-height:24px}#glance i{font-style:normal;font-size:16px;color:var(--soft)}
+#glance a:hover b{text-decoration:underline;text-decoration-thickness:1px}#glance .off a{color:#93ADA1}
 
-/* proof */
-.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.proof a{display:block;height:100%;text-decoration:none;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ochre);border-radius:6px;padding:18px 18px 16px;transition:transform .15s,border-color .15s}
-.proof a:hover{transform:translateY(-3px);border-color:var(--algae);border-top-color:var(--algae)}
-.proof b{display:block;font-family:var(--display);font-weight:700;font-size:1.25rem;line-height:1.15;margin-bottom:6px}
-.proof span{color:var(--slate);font-size:.93rem;display:block;line-height:1.45}
-.proof i{font-style:normal;display:block;margin-top:10px;font-size:.88rem;font-weight:600;color:var(--pine)}
+/* projects */
+.work{padding:80px 0}
+.work .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+.work.flip .in>:first-child{order:2}.work.flip .in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.work.fog{background:var(--fog)}
+.work.wide .in{grid-template-columns:minmax(0,1fr)}.work.wide .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 72px;align-items:start}
+.res{font-family:var(--serif);font-style:italic;font-weight:500;font-size:26px;line-height:32px;letter-spacing:-.01em;color:var(--moss);margin:14px 0 18px;text-wrap:pretty}
+.txt p+p:not(.res){margin-top:12px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin-top:20px;font-size:16px;line-height:24px}.facts dt{color:var(--soft)}
+.more{margin-top:24px}
+.toy{background:#fff;border-radius:16px;padding:24px;box-shadow:0 0 0 1px var(--line)}
+.toy .cue{display:flex;gap:12px;align-items:center;font-weight:500;margin-bottom:16px}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;background:var(--leaf);display:grid;place-items:center}
+.toy .shot{box-shadow:none;border-radius:8px}
+#steptext{min-height:112px}#phase:focus-visible{outline-offset:0}#stepfig{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden}#stepfig>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pulltest{display:block;width:100%;height:auto;touch-action:pan-y}#grip{cursor:grab;touch-action:pan-y}#grip:focus,#ball:focus{outline:none}#grip:focus-visible .ring{stroke:var(--moss);stroke-width:5;stroke-opacity:1}#ball:focus-visible .ring{stroke:#fff;stroke-width:9;paint-order:stroke}
+.gauge{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;margin-top:8px}
+.gauge strong{font-weight:500;font-size:34px;line-height:40px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.gauge .t{position:relative;height:12px;border-radius:4px;background:var(--fog)}.gauge .t i{position:absolute;inset:0;border-radius:4px;background:#5C9A4C;transform-origin:left;transform:scaleX(0)}.gauge .t i.low{background:var(--red)}.gauge .t u{position:absolute;left:28.9%;top:-6px;bottom:-6px;width:2px;background:var(--ridge)}.gauge .t em{position:absolute;left:28.9%;top:18px;font-style:normal;font-size:14px;line-height:18px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+.pullrow{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-top:36px;min-height:80px}.pullrow .btn{min-height:44px;flex:none}
+#ten .screen{position:relative;border-radius:8px;overflow:hidden;background:var(--ridge)}
+#ten .screen img{transition:opacity .35s var(--ease)}#ten[data-state=idle] img{opacity:.1}#ten[data-state=ask] img{opacity:0}
+#ten .cover{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:16px;text-align:center;color:#fff;padding:24px;font-size:18px}
+#ten[data-state=idle] .c1,#ten[data-state=ask] .c2{display:grid}#ten .cover .btn{background:var(--leaf);color:var(--ridge)}
+#ten .cover .pick{justify-content:center;--ctl:rgba(255,255,255,.6)}#ten .cover .pick button:hover{background:rgba(255,255,255,.12)}
+#tenbar{height:6px;border-radius:3px;background:#5C9A4C;transform-origin:left;margin-top:12px;transform:scaleX(0)}#ten[data-state=look] #tenbar{animation:run 10s linear both}@keyframes run{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#ten .mark{position:absolute;border:3px solid var(--ridge);border-radius:8px;opacity:0;transition:opacity .4s var(--ease)}#ten[data-state=told] .mark{opacity:1}
+#tenskip{display:none}#ten[data-state=look] #tenskip{display:block}
+#ten .under{padding-top:12px}#ten[data-state=idle] .under{padding:0}
+#phase{width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:grab}
+#phase::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(16,51,43,.55)}#phase::-moz-range-track{height:6px;border-radius:3px;background:rgba(16,51,43,.55)}
+#phase::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--ridge);box-shadow:0 0 0 4px #fff}#phase::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:var(--ridge)}
+#phasemarks{display:flex;justify-content:space-between}#phasemarks button{min-height:44px;color:var(--soft);transition:color .2s var(--ease)}#phasemarks button[aria-pressed=true]{color:var(--ridge);font-weight:500}
+#phaseout{display:grid;grid-template-columns:1fr auto;gap:4px 16px;margin-top:8px;min-height:104px}#phaseout p{grid-column:1/-1}#phaseout span{color:var(--soft)}
 
-/* filters */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
-.chip{font-family:var(--body);font-size:.94rem;font-weight:500;padding:8px 16px;border-radius:999px;border:1.5px solid var(--rule);background:var(--paper);color:var(--spruce);cursor:pointer}
-.chip:hover{border-color:var(--algae)}
-.chip[aria-pressed="true"]{background:var(--spruce);border-color:var(--spruce);color:var(--paper)}
+.q{font-family:var(--serif);font-weight:500;font-size:26px;line-height:32px;letter-spacing:-.015em;margin-bottom:20px}
+#whosay{margin-top:16px}#whosay p+p{margin-top:8px}
+#parts{position:relative}#parts button{position:absolute;top:0;bottom:0;width:16.66%;border-radius:10px;transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}#parts button:hover{background:rgba(92,154,76,.12)}#parts button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #5C9A4C}
+#parttext{min-height:56px;margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 
-/* project */
-.project{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;padding:36px 0;border-top:1px solid var(--rule);scroll-margin-top:80px}
-.project:first-of-type{border-top:0;padding-top:0}
-.project[hidden]{display:none}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;font-size:.92rem;color:var(--slate)}
-.status{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 9px;border-radius:999px;font-weight:600;font-size:.84rem}
-.status::before{content:"";width:8px;height:8px;border-radius:50%}
-.status.ongoing{background:#E3EEDC;color:#2f5a22}.status.ongoing::before{background:var(--algae);animation:pulse 2s ease-in-out infinite}
-.status.done{background:#E4E9EC;color:#3c545e}.status.done::before{background:var(--slate)}
-@keyframes pulse{50%{opacity:.35}}
-.role{color:var(--slate);margin:4px 0 12px;font-size:.98rem}
-.result{display:inline-block;background:#F6EEDD;border-left:4px solid var(--ochre);padding:7px 14px;font-weight:600;font-size:.96rem;margin:0 0 12px}
-.project p{margin:0 0 12px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none}
-.tags li{padding:3px 11px;border:1px solid var(--rule);border-radius:999px;font-size:.84rem;color:#33564c;background:var(--paper)}
-details{margin-top:14px;border:1px solid var(--rule);border-radius:6px;background:var(--paper)}
-summary{cursor:pointer;padding:11px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--display);font-size:1.3rem;line-height:1;color:var(--pine)}
-details[open] summary::after{content:"\2212"}
-details[open] summary{border-bottom:1px solid var(--rule)}
-.more{padding:16px 16px 6px}
-.more h4{font-size:.98rem;font-weight:600;margin:0 0 4px;color:var(--pine)}
-.more p,.more ul{margin:0 0 14px;font-size:.98rem}
-.more ul{padding-left:1.1em}
-.more li{margin-bottom:4px}
-.more li::marker{color:var(--algae)}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+/* sustainability */
+.sierra{background:var(--ridge);color:#fff;padding:96px 0}
+.sierra .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:48px 72px;align-items:center}.sierra figure img{border-radius:12px}
+.sierra h2{font-size:clamp(40px,5.4vw,76px);line-height:.98}
+.sierra .why{font-size:18px;line-height:29px;max-width:34em;margin-top:24px}
+.sierra .card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:center;background:var(--mist);color:var(--ridge);border-radius:16px;padding:24px}
+.sierra .card h3{margin-bottom:12px}
+#theme{min-height:124px;font-size:18px;line-height:28px}#theme a{display:inline-block;margin-top:12px;font-weight:500}
 
+/* ask */
+.ask{background:var(--leaf);padding:88px 0}
+.ask h2{margin-bottom:12px}.ask .lead{max-width:36em;margin-bottom:28px}
+#askform{display:flex;gap:8px;max-width:760px;margin-bottom:32px}
+#askq{flex:1;height:56px;border:0;border-radius:12px;padding:0 20px;background:#fff;font-size:18px}#askq::placeholder{color:#5B7169}#askform .btn{min-height:56px;padding:0 24px}
+.ask .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
+.ask .pick{margin-bottom:16px}
+#questions{min-height:300px}#questions button{width:100%;min-height:48px;padding:10px 0;border-top:1px solid var(--line)}#questions button:hover{text-decoration:underline;text-underline-offset:4px}#questions button[aria-pressed=true]{font-weight:600}
+#answer{background:var(--mist);border-radius:16px;padding:32px;min-height:320px;scroll-margin:80px;display:flex;flex-direction:column;align-items:flex-start}
+#answer h3{font-family:var(--serif);font-weight:500;font-size:34px;line-height:38px;letter-spacing:-.018em;margin-bottom:16px}#answer p{font-size:18px;line-height:29px;margin-bottom:20px}#answer a{margin-top:auto;font-weight:500;overflow-wrap:anywhere}#answer .near{margin:0 0 20px}#answer .near button{display:block;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 
-/* carousel */
-.car{position:relative;min-width:0}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;gap:0}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;margin:0;min-width:0}
-.slide figcaption{font-size:.9rem;color:var(--slate);padding:8px 2px 0}
-.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
-.arw{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--rule);background:var(--paper);color:var(--spruce);font-size:1.4rem;line-height:1;cursor:pointer;font-family:var(--display);padding:0 0 3px}
-.arw:hover{border-color:var(--algae);background:#fff}
-.arw:disabled{opacity:.35;cursor:default}
-.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#B4C4BA;cursor:pointer}
-.dots button[aria-current="true"]{background:var(--spruce);transform:scale(1.25)}
-.car.single .ctl{display:none}
-.labslide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:center;background:var(--paper);border-radius:8px;padding:22px}
-.labtext .kick{margin:0 0 4px;color:var(--pine);font-weight:600;font-size:.95rem}
-.labtext h3{font-size:1.7rem;margin-bottom:10px}
-.labtext p{margin:0 0 12px}
-.labtext ul{margin:0;padding-left:1.1em;font-size:.97rem}
-.labtext li::marker{color:var(--algae)}
-.lab-car .ctl{justify-content:center;gap:18px;margin-top:16px}
-.also{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;margin-top:48px;padding-top:32px;border-top:1px solid #C3D0C8}
-.also p{margin:0 0 6px}
-.more li b{font-weight:600}
+/* experience, life, end */
+.exp{padding:88px 0}.exp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px}
+.exp h2{font-size:clamp(30px,3.2vw,42px);margin-bottom:24px}
+#roles li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;padding:16px 0;border-top:1px solid var(--line)}#roles i{font-style:normal;color:var(--soft);grid-column:2;grid-row:1}#roles span{color:var(--moss);font-family:var(--serif);font-style:italic;font-size:18px;grid-column:1/-1}#roles p{grid-column:1/-1;margin-top:4px}
+#skills li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 20px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:24px}#skills span{color:var(--soft)}#skills a{color:var(--ridge);white-space:nowrap}
+.life{background:var(--fog);padding:88px 0}.life .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px 88px;align-items:start}
+#likes li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:0 20px}#likes b{font-family:var(--serif);font-weight:500;font-size:21px;line-height:28px;letter-spacing:-.01em}
+#pitch{display:block;width:100%;height:auto;border-radius:12px;background:#5C9A4C;margin-top:12px;user-select:none;-webkit-user-select:none}#ball{cursor:grab;touch-action:none}
+#kicksay{margin-top:8px}
+.end{background:var(--ridge);color:var(--mist)}
+.end .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px 72px;align-items:end}
+.end .talk{padding:88px 0;align-self:center}.end h2{font-size:clamp(40px,5.4vw,76px);line-height:.98}.end .res{color:var(--leaf);margin:20px 0 32px;max-width:26em}
+.end img{border-radius:16px 16px 0 0;align-self:end;justify-self:end;width:280px;height:auto}
+.end .btn{background:var(--leaf);color:var(--ridge)}.end .btn:hover{background:#CDE4B9}.end .btn.two{background:none;color:inherit;box-shadow:inset 0 0 0 1px rgba(248,250,245,.4)}.end .btn.two:hover{background:rgba(255,255,255,.08)}
 
-/* image slots */
-.slot{position:relative;margin:0;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--rule)}
-.slot.wide{aspect-ratio:3/2}.slot.tall{aspect-ratio:4/5}.slot.sq{aspect-ratio:1}
-.slot img{width:100%;height:100%;object-fit:cover}
-.slot .ph{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px;border:2px dashed #9DB3A6;border-radius:6px;color:#3d5f54;font-size:.9rem;line-height:1.4;background:repeating-linear-gradient(135deg,#E6EDE8 0 14px,#DFE8E2 14px 28px)}
-.slot .ph b{font-family:var(--display);font-size:.95rem;margin-bottom:4px}
-.slot .ph code{font-size:.78rem;margin-top:6px;background:rgba(255,255,255,.7);padding:2px 7px;border-radius:4px}
-.slot.fit{background:#fff;border:1px solid var(--rule)}
-.slot.fit img{object-fit:contain}
-.fine{font-size:.86rem !important;color:var(--slate)}
-.slot.empty img{display:none}
-.draft .slot.empty .ph{display:flex}
-body:not(.draft) .slot.empty{display:none}
-body:not(.draft) .slide.gone{display:none}
+/* the longer study */
+#brief{border:0;padding:0;margin:0 0 0 auto;width:min(860px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;background:var(--mist);color:var(--ridge);overflow:auto;overscroll-behavior:contain}
+#brief::backdrop{background:rgba(9,30,26,.6)}
+#brief .top{position:sticky;top:0;z-index:2;background:var(--mist);border-bottom:1px solid var(--line);display:flex;justify-content:flex-end;padding:8px 24px}
+#brief .sheet{padding:40px 56px 96px;max-width:780px;margin:0 auto}
+#brieftitle{font-size:clamp(32px,4vw,46px)}#briefby{font-family:var(--serif);font-style:italic;font-size:21px;line-height:28px;color:var(--moss);margin:12px 0 0}
+#briefbody h3{font-family:var(--serif);font-weight:500;font-size:26px;line-height:32px;letter-spacing:-.012em;margin:40px 0 10px}#briefbody p+p{margin-top:12px}
+#briefbody ul{padding-left:20px;list-style:disc}#briefbody li{margin-top:6px}#briefbody li::marker{color:var(--moss)}
+#briefbody figure{margin:20px 0}#briefbody figure img{border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#fff}
+.scroll{overflow-x:auto;margin:16px 0}#briefbody table{border-collapse:collapse;width:100%;font-size:16px;line-height:23px;font-variant-numeric:tabular-nums}#briefbody th,#briefbody td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);font-weight:400}#briefbody thead th{font-weight:600}
+.req{margin-top:40px!important;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);font-size:16px;line-height:24px}
 
-/* design lab */
-.lab{background:#E6EDE8}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 30px}
-.labrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
-.about .text p{margin:0 0 16px;max-width:38em}
-.about .text p.big{font-family:var(--display);font-weight:500;font-size:1.45rem;line-height:1.35;letter-spacing:-.01em;color:var(--spruce);margin-bottom:22px}
-.about .pics{display:grid;gap:14px}
-.about .pics .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.about .pics .two.mix{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.about .pics .slot.fill{aspect-ratio:auto;min-height:0}
-.beyond{margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.beyond div{border-top:3px solid var(--algae);padding-top:12px}
-.beyond b{font-family:var(--display);font-weight:600;display:block;margin-bottom:3px}
-.beyond span{color:#3f5f55;font-size:.95rem;display:block}
-
-/* timeline */
-.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
-.timeline li{position:relative;padding:0 0 26px 26px}
-.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--mist);border:2px solid var(--pine)}
-.timeline li.now::before{background:var(--algae);border-color:var(--algae)}
-.timeline b{font-family:var(--display);font-weight:600;font-size:1.1rem;display:block}
-.timeline .where{color:var(--slate);font-size:.95rem;display:block}
-.timeline p{margin:6px 0 0;max-width:44em}
-.timeline a{font-weight:600;font-size:.94rem}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
-
-/* skills */
-dl.skills{margin:0;display:grid;grid-template-columns:210px minmax(0,1fr);row-gap:18px;column-gap:28px}
-dl.skills dt{font-family:var(--display);font-weight:600}
-dl.skills dd{margin:0}
-dl.skills dd small{display:block;color:var(--slate);font-size:.9rem;margin-top:2px}
-
-/* contact */
-.contact{background:var(--spruce);color:var(--paper);border-top:0 !important}
-.contact p{max-width:34em;margin:0 0 26px;color:#cfe0d8}
-.contact .btn{border-color:var(--paper);color:var(--paper)}
-.contact .btn.fill{background:var(--paper);color:var(--spruce)}
-.contact .btn.fill:hover{background:#fff}
-footer{background:var(--spruce);color:#9fb8ad;font-size:.88rem;padding:0 0 30px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:#cfe0d8}
-.draftnote{background:#F6EEDD;border-bottom:1px solid #E3D2AC;font-size:.9rem;padding:8px 0;text-align:center;display:none}
-.draft .draftnote{display:block}
-
-@media (prefers-reduced-motion:reduce){
-  .spin,.scape .sun,.status.ongoing::before{animation:none}
-  html{scroll-behavior:auto}.layer{transition:none}
-}
 @media (max-width:900px){
-  .facts .wrap,.proof,.beyond{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts div:nth-child(2){border-right:0}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body{font-size:16px}.in{padding:0 20px}
+  header.bar .in{gap:4px 18px;min-height:56px}header.bar b{font-size:16px}
+  .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;max-height:none}.hero .say{padding:20px 0 0}.hero h1{font-size:clamp(40px,11.6vw,64px)}.hero .who{font-size:16px;line-height:25px;margin-top:14px}.hero .open{font-size:18px;line-height:26px;margin:8px 0 18px}
+  .hero .acts{gap:8px}.hero .acts .btn{padding:0 14px;min-height:44px}
+  #stage{margin:20px -20px 0;height:auto;display:flex;flex-direction:column}#stage canvas{position:relative;inset:auto;height:420px;flex:none}.panel{position:relative;left:auto;bottom:auto;width:auto;margin:0 20px;padding:16px;z-index:2}
+  .panel .tabs{margin-bottom:12px}.verdict .btn{margin-top:8px}.panel .fine{margin-top:8px;min-height:60px}
+  #stage.flat .still{position:static;width:calc(100% - 40px);margin:20px}
+  .glance .in,.work .in,.work.flip .in,.work.wide .txt,.sierra .in,.ask .cols,.exp .in,.life .in,.end .in{grid-template-columns:minmax(0,1fr);gap:28px}.work.wide .txt{gap:20px}.work.flip .in>:first-child{order:0}
+  .work,.ask,.exp,.life{padding:56px 0}.glance{padding:48px 0}.sierra{padding:72px 0 48px}.toy{padding:16px}
+  #glance a{grid-template-columns:minmax(0,1fr) auto}#glance span{grid-column:1/-1;grid-row:2}
+  .tabs{margin-bottom:16px}.tabs button{padding:0 6px}.ask .pick{gap:6px}.ask .pick button{padding:0 10px}
+  .res{font-size:21px;line-height:28px}.q{font-size:21px;line-height:28px}#steptext{min-height:132px}
+  #answer{padding:24px 20px;min-height:0}#answer h3{font-size:26px;line-height:31px}#answer p{font-size:16px;line-height:26px}#questions{min-height:0}
+  #ten .cover{gap:10px;padding:8px;font-size:16px}#ten .cover .pick{gap:6px}#ten .cover .pick button{padding:0 10px;font-size:14px;min-height:44px}
+  .end .talk{padding:56px 0 0}.end img{width:200px}.sierra .card{grid-template-columns:minmax(0,1fr);padding:20px}#theme{min-height:172px}.pullrow{flex-direction:column;gap:12px;min-height:0}
+  .read strong{font-size:21px;height:28px;line-height:28px}.gauge{grid-template-columns:84px minmax(0,1fr)}
+  #skills li,#likes li{grid-template-columns:minmax(0,1fr)}
+  #brief .sheet{padding:28px 20px 72px}#briefbody table{font-size:16px}
 }
-@media (max-width:760px){
-  body{font-size:16px}
-  .bar .wrap{padding-top:8px;padding-bottom:8px}
-  .bar nav a{padding:5px 9px}
-  .hero .wrap{padding-top:36px;padding-bottom:210px}
-  .scape{height:230px}
-  .project,.labslide,.also,.about,.cols{grid-template-columns:1fr;gap:20px}
-  .labslide{padding:14px}
-  dl.skills{grid-template-columns:1fr;row-gap:4px}
-  dl.skills dd{margin-bottom:14px}
-  section{padding:54px 0}
-  .pair{grid-template-columns:1fr}
-}
+@media (max-width:560px){header.bar a.opt{display:none}}
+@media (max-width:480px),(min-width:901px) and (max-width:1100px){#themes{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:480px){#likes li,#skills li{gap:0}#roles li{padding:12px 0}#skills li{padding:7px 0}}
+@media (max-width:380px){header.bar .in{gap:4px 8px}header.bar a,header.bar b{font-size:14px;white-space:nowrap}header.bar a.cv{padding:7px 10px}#verdict{min-height:48px}.panel .fine{min-height:80px}.tabs button{font-size:14px;padding:0 4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="draftnote">Draft preview. Striped boxes mark where an image goes, with the file name to use. They disappear from the published site if left empty.</div>
+<header class="bar"><nav class="in" aria-label="Main"><b>Emiliano Rioja</b><a href="#projects">Projects</a><a class="opt" href="#sustainability">Sustainability</a><a href="#ask">Ask me</a><a class="opt" href="#experience">Experience</a><a class="cv" href="https://rio12-eng.github.io/Emiliano_Rioja_CV.pdf">CV</a></nav></header>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="name" href="#top">Emiliano Rioja</a>
-    <nav aria-label="Sections" id="nav">
-      <a href="#projects">Projects</a>
-      <a href="#design-lab">Design lab</a>
-      <a href="#about">About me</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-      <a class="cv" href="Emiliano_Rioja_CV.pdf">CV</a>
-    </nav>
+<main>
+<section class="hero"><div class="in">
+  <div class="say">
+    <h1>I test whether greener&nbsp;ideas hold&nbsp;up</h1>
+    <p class="who">I’m Emiliano, a second-year Mechanical Engineering (PEY Co-op) student at the University of Toronto, graduating in spring 2030.</p>
+    <p class="open">Seeking a 12 to 16 week internship, May to August 2027, in energy, sustainability or engineering consulting. Toronto first, open across Canada.</p>
+    <div class="acts"><a class="btn" href="#projects">See projects</a><a class="btn two" href="https://rio12-eng.github.io/Emiliano_Rioja_CV.pdf">Open CV</a><a class="btn two" href="mailto:emi.rioja@mail.utoronto.ca">Email me</a></div>
+    <p class="proof">Presented a team design to <a href="#kpi">Toronto Paramedic Services</a>, 1&nbsp;of&nbsp;16 finalists from 200 nominated projects.</p>
   </div>
-</header>
-
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <h1>Engineering where people and nature both thrive.</h1>
-      <p>I'm Emiliano Rioja, a mechanical engineering student at the University of Toronto. I design, analyse and build toward cleaner energy, lower-impact materials and systems that communities can actually live with.</p>
-      <div class="actions">
-        <a class="btn fill" href="#projects">See my projects</a>
-        <a class="btn" href="Emiliano_Rioja_CV.pdf">Download CV</a>
-        <a class="btn" href="mailto:emi.rioja@mail.utoronto.ca">Email me</a>
-      </div>
+  <div id="stage">
+    <div class="panel" onpointerdown="event.stopPropagation()">
+      <div class="tabs" role="group" aria-label="Blade material"><button data-mat="pla" aria-pressed="true">Wood PLA</button><button data-mat="birch" aria-pressed="false">Birch</button><button data-mat="alu" aria-pressed="false">Aluminum</button></div>
+      <div class="read"><div><strong><span id="n">0</span> <small>N</small></strong>Load</div><div><strong><span id="mm">0.0</span> <small>mm</small></strong>Deflection</div><div><strong id="f">–</strong>Safety factor</div></div>
+      <div class="verdict"><span id="verdict" data-ok="false" aria-live="polite">No load yet</span><button class="btn two" id="worst">Ease the load</button></div>
+      <p class="fine"><span id="src"></span> Linear estimate, not valid past failure. The bend is drawn four times larger.</p>
     </div>
-    <svg class="scape" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of mountain ridges at sunrise with small wind turbines, a village and terraced fields">
-      <g class="layer" data-depth="6"><circle class="sun" cx="1080" cy="120" r="54"/></g>
-      <g class="layer" data-depth="10">
-        <path fill="#BFD3C8" d="M0 210 L140 150 L260 190 L420 110 L560 180 L700 130 L860 190 L1010 120 L1160 175 L1300 135 L1440 180 V340 H0Z"/>
+    <canvas id="blade" aria-hidden="true"></canvas>
+    <img class="still" src="img/spar-deformation.jpg" alt="ANSYS deformation of the turbine blade spar" width="1500" height="1000">
+    <div class="knob" id="pull" data-say="Pull me" role="slider" tabindex="0" aria-label="Load on the turbine blade, in newtons" aria-valuemin="0" aria-valuemax="1262" aria-valuenow="0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 8-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg></div>
+  </div>
+</div></section>
+
+<section class="glance" id="projects"><div class="in"><div><h2>What are you hiring for?</h2><p>Pick a field and the closest projects move up.</p><div class="pick" id="lens" role="group" aria-label="Field"></div></div><ul id="glance"></ul></div></section>
+
+<section class="work" id="spar"><div class="in">
+  <div class="txt"><h2>Could a wind turbine blade use <span style="white-space:nowrap">wood-filled</span> plastic or birch?</h2><p class="res">No. Both fell well below the safety target, so I recommended against them</p>
+    <p>The spar is the backbone inside each blade. I simulated it in wood PLA, a 3D printing plastic with wood fibre, and in Baltic birch, as alternatives to aluminum.</p>
+    <dl class="facts"><dt>My part</dt><dd>The analysis and report, using loads supplied by UTWind</dd><dt>With</dt><dd>UTWind, the University of Toronto wind turbine team</dd><dt>When</dt><dd>December 2026</dd><dt>Tools</dt><dd>ANSYS, beam theory</dd></dl>
+    <button class="btn more" data-brief="spar"></button></div>
+  <div class="toy"><div class="tabs" id="steps" role="group" aria-label="Steps of the study"></div><div id="stepfig"></div><p id="steptext" aria-live="polite" style="margin-top:16px"></p></div>
+</div></section>
+
+<section class="work wide fog" id="kpi"><div class="in">
+  <div class="txt"><div><h2>One dashboard for Toronto’s paramedic dispatch</h2><p class="res">1 of 16 finalists from 200 nominated projects, presented to the client</p></div><div>
+    <p>Deputy commanders watch dispatch across too many separate screens. We put eight indicators on one, then used eye tracking to see what held people’s attention.</p>
+    <dl class="facts"><dt>My part</dt><dd>Requirements, stakeholder analysis, concept comparison and presenting to the client</dd><dt>Client</dt><dd>Toronto Paramedic Services</dd><dt>With</dt><dd>Team of five, first-year design course</dd><dt>When</dt><dd>January to April 2026</dd></dl>
+    <button class="btn more" data-brief="kpi"></button></div></div>
+  <div class="toy" id="ten" data-state="idle">
+    <div class="cue"><span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>Try a ten-second version of our test</div>
+    <div class="screen"><img src="img/kpi.jpg" alt="Paramedic dispatch dashboard with eight indicators" width="2048" height="1151"><i class="mark" style="left:1.5%;top:45%;width:55%;height:51%"></i><i class="mark" style="left:56.9%;top:11%;width:43%;height:66%"></i>
+      <div class="cover c1"><p>You get ten seconds to look</p><button class="btn" id="tengo">Start</button></div>
+      <div class="cover c2"><p>What held your attention?</p><div class="pick" id="tenq" hidden><button data-see="yes">Coloured blocks</button><button data-see="yes">Rings</button><button data-see="no">Line graph</button><button data-see="no">Times and text</button></div></div></div>
+    <div id="tenbar"></div>
+    <div class="under"><button class="link" id="tenskip">Skip the wait</button><p id="tena" hidden aria-live="polite"><b id="tenyou"></b> In our test, attention concentrated on the pending queue and the available units. Those were the two we designed to stand out. <button class="link" id="tenagain">Try again</button></p></div>
+    <p class="fine">A first-year student design with sample data. It has not been reviewed by a Professional Engineer. The full disclaimer is in the study.</p>
+  </div>
+</div></section>
+
+<section class="work flip" id="greenquest"><div class="in">
+  <div class="txt"><h2>GreenQuest, a campus app for commuting and waste emissions</h2><p class="res">Joint third place of eleven teams</p>
+    <p>Student commuting and waste were about 17,600 tonnes of CO₂e in fiscal 2023, roughly 4% of the university’s <a href="https://utm.utoronto.ca/mscsm/sites/files/mscsm/documents/2024-09/Final%20Report%20of%20Scope3%20Emissions%20of%20UofT__Short%20Version_Sep2024.pdf">estimated indirect (Scope 3) emissions</a>, excluding investments. Purchased goods are far larger, but these are two that students can act on directly.</p>
+    <dl class="facts"><dt>My part</dt><dd>Led the Scope 3 research</dd><dt>With</dt><dd>Team of four, CSChE Hack the Case</dd><dt>When</dt><dd>March 2026</dd><dt>Stage</dt><dd>A proposal. Its savings have not been measured</dd></dl>
+    <button class="btn more" data-brief="greenquest"></button></div>
+  <div class="toy"><img class="shot" src="img/greenquest-pitch.jpg" alt="The GreenQuest team pitching to the judges" width="1046" height="697"><h3 style="margin-top:20px">Slide through the pilot</h3><input type="range" id="phase" min="0" max="2" step="1" value="0" aria-label="Pilot phase"><div id="phasemarks"></div><div id="phaseout" aria-live="polite"></div></div>
+</div></section>
+
+<section class="work fog" id="sea"><div class="in">
+  <div class="txt"><h2>A case on AI in gas power plants</h2><p class="res">I wrote the case and led operations for the October 2026 competition</p>
+    <p>Teams design an AI control system for an Ontario gas plant. Every efficiency gain has to be weighed against safety failsafes and who is accountable.</p>
+    <dl class="facts"><dt>My part</dt><dd>Author of the case, Competitions Operational Director</dd><dt>With</dt><dd>Sustainable Engineers Association, University of Toronto</dd><dt>When</dt><dd>2026</dd><dt>Built on</dt><dd>Ontario and North American grid rules (IESO, NERC) and a functional safety standard (IEC 61508)</dd></dl>
+    <button class="btn more" data-brief="sea"></button></div>
+  <div class="toy"><p class="q">An AI finds a setting that would make the plant more efficient. Who should approve the change?</p>
+    <div class="rows" id="who" role="group" aria-label="Your answer"><button data-a="The AI on its own">The AI on its own</button><button data-a="A human operator">A human operator</button><button data-a="It depends on the risk">It depends on the risk</button></div>
+    <div id="whosay" hidden aria-live="polite"><p>You said: <b id="whoyou"></b></p><p>Today it is mostly a person. The research cited in the case reports efficiency gains of up to roughly 5%, mostly from advisory systems where an operator still approves each change.</p><p>Teams had to decide where that line belongs, and defend who answers for it.</p></div></div>
+</div></section>
+
+<section class="work flip" id="prong"><div class="in">
+  <div class="txt"><h2>A sleeve that helps chargers grip worn outlets</h2><p class="res">Added about 10 N of grip in a proxy test</p>
+    <p>As an outlet’s contacts wear, plugs slip out. We built and pull-tested several fixes, then chose the one that was easiest to live with, not the strongest. It still needs insulation, wear and flammability tests.</p>
+    <dl class="facts"><dt>Our work</dt><dd>Requirements, prototypes, force tests and a Pugh chart</dd><dt>With</dt><dd>Team of four, Praxis I design course</dd><dt>When</dt><dd>Fall 2025</dd><dt>Standard</dt><dd>CSA C22.2 No. 42-10</dd></dl>
+    <button class="btn more" data-brief="prong"></button>
+    <div class="pair"><figure><img class="shot" src="img/prong-problem.jpg" alt="A charger tipping out of a worn outlet" width="932" height="621"><figcaption>The problem</figcaption></figure><figure><img class="shot" src="img/prong-test.jpg" alt="The real pull test with a spring scale" width="600" height="400"><figcaption>The real pull test</figcaption></figure></div></div>
+  <div class="toy">
+    <div class="tabs" role="group" aria-label="What holds the plug"><button data-hold="none">None</button><button data-hold="sleeve">Sleeve</button><button data-hold="clamp">Clamp</button><button data-hold="suction">Suction</button></div>
+    <svg id="pulltest" viewBox="0 0 640 320" role="group" aria-label="Pull test on a charger in an outlet, shown cut open">
+      <path d="M0 14H150V306H0Z" fill="#DDE6D8"/><rect x="34" y="70" width="116" height="200" rx="8" fill="#F3F6EF" stroke="#B9C7B6"/>
+      <g id="plug">
+        <path d="M66 144H166V152H66ZM66 188H166V196H66Z" fill="#B9A878"/>
+        <g id="sleeve"><path d="M118 139H164V157H118ZM118 183H164V201H118Z" fill="#5C9A4C"/></g>
+        <path d="M312 170H330" stroke="#1D2A27" stroke-width="10" stroke-linecap="round"/>
+        <rect x="164" y="112" width="150" height="116" rx="14" fill="#1D2A27"/><rect x="178" y="126" width="122" height="88" rx="8" fill="#273733"/>
+        <g id="clamp" fill="none" stroke="#6D8079" stroke-width="12" stroke-linejoin="round"><path d="M144 42H244V112M144 298H244V228"/></g>
+        <g id="cup"><path d="M166 238Q194 252 166 286Q174 262 166 238Z" fill="#7E2514"/><path d="M166 236Q200 248 204 256Q206 268 204 270Q200 276 166 288Q182 262 166 236Z" fill="#A8321C"/><path d="M200 262H226V228" fill="none" stroke="#A8321C" stroke-width="12"/></g>
       </g>
-      <g class="layer" data-depth="18">
-        <path fill="#8FB3A0" d="M0 250 L120 215 L300 245 L470 185 L640 240 L820 195 L980 245 L1150 205 L1310 240 L1440 215 V340 H0Z"/>
-        <g stroke="#10332B" stroke-width="2.2" stroke-linecap="round" fill="none">
-          <path d="M470 185 V140"/><path d="M820 195 V156"/><path d="M1150 205 V160"/>
-        </g>
-        <g fill="#F9FBF9" stroke="#10332B" stroke-width="1.2">
-          <g transform="translate(470 140)"><g class="spin"><path d="M0 0 L-3 -26 L3 -26Z"/><path d="M0 0 L-3 -26 L3 -26Z" transform="rotate(120)"/><path d="M0 0 L-3 -26 L3 -26Z" transform="rotate(240)"/></g></g>
-          <g transform="translate(820 156)"><g class="spin b"><path d="M0 0 L-2.6 -22 L2.6 -22Z"/><path d="M0 0 L-2.6 -22 L2.6 -22Z" transform="rotate(120)"/><path d="M0 0 L-2.6 -22 L2.6 -22Z" transform="rotate(240)"/></g></g>
-          <g transform="translate(1150 160)"><g class="spin c"><path d="M0 0 L-3 -26 L3 -26Z"/><path d="M0 0 L-3 -26 L3 -26Z" transform="rotate(120)"/><path d="M0 0 L-3 -26 L3 -26Z" transform="rotate(240)"/></g></g>
-        </g>
-      </g>
-      <g class="layer" data-depth="30">
-        <path fill="#4E8468" d="M0 290 L180 255 L380 285 L600 240 L800 280 L1000 250 L1220 285 L1440 255 V340 H0Z"/>
-        <g fill="none" stroke="#3A6B53" stroke-width="2">
-          <path d="M470 268 Q600 246 730 268"/><path d="M450 280 Q600 258 760 281"/><path d="M430 293 Q600 271 790 295"/>
-        </g>
-        <g fill="#F4E9D2" stroke="#10332B" stroke-width="1.4" stroke-linejoin="round">
-          <path d="M960 262 v-14 l11 -9 l11 9 v14z"/><path d="M990 266 v-11 l9 -7 l9 7 v11z"/><path d="M934 268 v-10 l8 -7 l8 7 v10z"/>
-        </g>
-        <g fill="#1F5A47">
-          <path d="M250 272 l10 -30 l10 30z"/><path d="M272 276 l8 -24 l8 24z"/><path d="M1120 268 l10 -30 l10 30z"/><path d="M1300 272 l9 -26 l9 26z"/><path d="M90 280 l9 -26 l9 26z"/>
-        </g>
-      </g>
-      <g class="layer" data-depth="44"><path fill="#10332B" d="M0 322 L260 300 L520 318 L760 298 L1040 318 L1280 300 L1440 314 V340 H0Z"/></g>
+      <g fill="none" stroke="#8C7B4A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M56 132H76L104 140 140 134M56 164H76L104 156 140 162M56 176H76L104 184 140 178M56 208H76L104 200 140 206"/></g>
+      <path d="M150 54H164V138H150ZM150 158H164V182H150ZM150 202H164V286H150Z" fill="#FBFCF8" stroke="#A9B8A6"/>
+      <path id="hook" stroke="#5B6F68" stroke-width="5" stroke-linecap="round" fill="none"/><path id="coil" stroke="#5B6F68" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+      <g id="grip" role="slider" tabindex="0" aria-label="Pull force in newtons" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0"><circle cx="28" r="52" fill="transparent"/><circle class="ring" cx="28" cy="0" r="30" fill="#BBD8A2" stroke="#10332B" stroke-opacity=".5"/><path d="m16 -8 -8 8 8 8M40 -8l8 8 -8 8M9 0h38" fill="none" stroke="#10332B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
     </svg>
+    <div class="gauge"><strong><span id="force">0</span> N</strong><div class="t"><i id="needle"></i><u></u><em>CSA minimum, 13 N</em></div></div>
+    <div class="pullrow"><p id="pullsay" aria-live="polite"></p><button class="btn two" id="pullfor">Pull it for me</button></div>
   </div>
+</div></section>
 
-  <div class="facts">
-    <div class="wrap">
-      <div><b>Mechanical Engineering</b><span>BASc + PEY Co-op, University of Toronto, class of 2030</span></div>
-      <div><b>Open to internships</b><span>Energy, sustainability and engineering consulting</span></div>
-      <div><b>Three languages</b><span>Spanish (native), English (fluent), French (B1)</span></div>
-      <div><b>Tools</b><span>SolidWorks, ANSYS, MATLAB, Python, Excel</span></div>
-    </div>
-  </div>
+<section class="work fog" id="lab"><div class="in">
+  <div class="txt"><h2>Taking products apart to see how they work</h2><p class="res">A jigsaw, a can opener and a screwdriver, rebuilt in SolidWorks</p>
+    <p>We take real products apart, measure them and rebuild their mechanisms in CAD. The later ones add a redesign.</p>
+    <dl class="facts"><dt>Our work</dt><dd>Measuring, modelling, assemblies and drawings</dd><dt>With</dt><dd>Team project, machine design course (MIE243)</dd><dt>When</dt><dd>Fall 2026</dd><dt>Tools</dt><dd>SolidWorks parts, assemblies and drawings</dd></dl>
+    <button class="btn more" data-brief="lab"></button></div>
+  <div class="toy"><div class="cue"><span class="dot" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5l5 1.5a2 2 0 0 1 1.400 2.300L18.500 20H11l-5-6.500a1.600 1.600 0 0 1 2.500-2z"/></svg></span>Tap a part of the screwdriver</div>
+    <div id="parts"><img src="img/parts.jpg" alt="Six SolidWorks models from the screwdriver" width="1800" height="825"></div><p id="parttext" aria-live="polite"></p></div>
+</div></section>
 
-  <section id="highlights" aria-label="Highlights">
-    <div class="wrap">
-      <ul class="proof">
-        <li><a href="#greenquest"><b>3rd place</b><span>CSChE Hack the Case 2026, with a Scope 3 emissions platform</span><i>See GreenQuest</i></a></li>
-        <li><a href="#kpi"><b>1 of 16 from 200</b><span>Chosen for the final showcase with a real client project</span><i>See the dashboard</i></a></li>
-        <li><a href="#utwind"><b>Simulation checked by hand</b><span>ANSYS study of a turbine blade spar, within 1.5% of beam theory</span><i>See UTWind</i></a></li>
-        <li><a href="#sea"><b>Competition director</b><span>Wrote the case and led operations for an energy efficiency competition</span><i>See the competition</i></a></li>
-      </ul>
-    </div>
-  </section>
+<section class="sierra" id="sustainability"><div class="in">
+  <div><h2>It started on foot, in the Sierra Sur</h2><p class="why">Hiking in Oaxaca, I met people whose daily lives depend closely on the land around them. It made me question what I count as progress. The most efficient design is not always the best one, so I want to ask who it affects, and what it does to the place they live, before I call it an improvement.</p></div>
+  <figure><img src="img/oaxaca.jpg" alt="Clouds over the green mountains of the Sierra Sur in Oaxaca" width="1024" height="768" loading="lazy"></figure>
+  <div class="card"><div><h3>What that means in my work</h3><div class="tabs" id="themes" role="group" aria-label="Theme"></div></div><div id="theme" aria-live="polite"></div></div>
+</div></section>
 
-  <section id="projects">
-    <div class="wrap">
-      <h2>Projects</h2>
-      <p class="lede">Each one opens up for the problem, my part in it, and what I took from it.</p>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="chip" data-f="all" aria-pressed="true">All</button>
-        <button class="chip" data-f="energy" aria-pressed="false">Energy and sustainability</button>
-        <button class="chip" data-f="design" aria-pressed="false">Mechanical design</button>
-        <button class="chip" data-f="client" aria-pressed="false">Client and case work</button>
-      </div>
+<section class="ask" id="ask"><div class="in">
+  <h2>Ask me something</h2><p class="lead">Pick a question or type your own. The answers come from my own work. If I haven’t covered something, you can send it to me in one tap.</p>
+  <form id="askform"><input id="askq" type="text" aria-label="Your question" placeholder="Have you worked with a real client?" autocomplete="off"><button class="btn">Ask</button></form>
+  <div class="cols"><div><div class="pick" id="topics" role="group" aria-label="Topic"></div><ul id="questions"></ul></div><div id="answer" aria-live="polite"></div></div>
+</div></section>
 
-      <article class="project" id="utwind" data-c="energy design">
-        <div class="car " role="group" aria-roledescription="carousel" aria-label="UTWind images"><div class="track" tabindex="0"><figure class="slide"><div class="slot"><img src="images/spar-deformation.jpg" alt="ANSYS total deformation of the blade spar in wood PLA and in Baltic birch" width="1500" height="1000" loading="lazy"></div><figcaption>Blade spar under a 1,262 N load. Wood PLA bends 29.5 mm, Baltic birch 17.9 mm. Shapes are exaggerated and each plot has its own colour scale.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/spar-stress.jpg" alt="ANSYS equivalent stress in the blade spar in wood PLA and in Baltic birch" width="1500" height="1000" loading="lazy"></div><figcaption>Equivalent stress in the same spar. It peaks at the end bolt holes in both materials.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/utwind-cabinet.jpg" alt="UTWind electrical cabinet painted in a Starry Night style, with teammates" width="1500" height="1000" loading="lazy"></div><figcaption>The electrical cabinet I helped design and build, shown with teammates.</figcaption></figure></div><div class="ctl"><button class="arw prev" aria-label="Previous image">&#8249;</button><div class="dots"></div><button class="arw next" aria-label="Next image">&#8250;</button></div></div>
-        <div>
-          <div class="meta"><span class="status ongoing">Ongoing</span><span>2025 to present</span></div>
-          <h3>Simulation and fabrication for a small wind turbine</h3>
-          <p class="role">UTWind, 3D Printing and Manufacturing subteam</p>
-          <p class="result">Two spar materials ruled out: best safety factor 0.37, target 1.1</p>
-          <p>UTWind designs and builds a small wind turbine, and many of its parts are 3D-printed. I check whether lower-impact materials can carry the loads, help build the team's hardware and represent the team at outreach events.</p>
-          <ul class="tags"><li>ANSYS</li><li>Finite element analysis</li><li>FDM 3D printing</li><li>Fabrication</li><li>Wind energy</li></ul>
-          <details>
-            <summary>More about this project</summary>
-            <div class="more"><h4>What I do</h4>
-<ul>
-<li><b>Simulation.</b> I ran finite element analyses in ANSYS on two internal blade parts: a wood PLA component, and the main spar in wood PLA and Baltic birch.</li>
-<li><b>Fabrication.</b> I helped design and build a custom electrical cabinet for the turbine's power-systems equipment, with custom shelving, a magnetic closure and the mechanical integration to mount it.</li>
-<li><b>Outreach.</b> I presented at Hi-Skule, Skule Fair and the EWB SCYLC sustainability and turbine workshop.</li>
-</ul>
-<h4>The spar study, December 2026</h4>
-<p>The spar is the backbone inside each blade: a 12.7 mm square tube, 950 mm long, held by three bolts. I tested whether it could be made in wood PLA or Baltic birch.</p>
-<ul>
-<li><b>Load.</b> 1,262 N spread along the spar, combining centrifugal force (987 N) and wind (275 N) in the worst case.</li>
-<li><b>Model.</b> The full spar with a 3 mm mesh, fixed at the bolt holes. A beam theory hand calculation matched the deformation and strain energy within 1.5 percent.</li>
-<li><b>Result.</b> The target was a safety factor of 1.1. Wood PLA reached 0.37 and birch 0.29, so neither is safe.</li>
-<li><b>Recommendation.</b> Keep the spar in aluminium, or redesign it with a bigger tube or more bolts before using wood PLA.</li>
-<li><b>Limits.</b> The bolts are modelled as rigid, which inflates the peak stress at the holes. Fatigue, heat and the weaker directions in printed layers and wood grain are not included.</li>
-</ul>
-<h4>What I took from it</h4>
-<p>CAD, simulation, assembly and working inside a multidisciplinary team. The outreach taught me to explain renewable energy to people with no technical background.</p></div>
-          </details>
-        </div>
-      </article>
+<section class="exp" id="experience"><div class="in">
+  <div><h2>Experience and education</h2><ul id="roles"></ul></div>
+  <div><h2>Skills, and where I used them</h2><ul id="skills"></ul></div>
+</div></section>
 
-      <article class="project" id="sea" data-c="energy client">
-        <div class="car " role="group" aria-roledescription="carousel" aria-label="SEA competition images"><div class="track" tabindex="0"><figure class="slide"><div class="slot"><img src="images/sea-case.jpg" alt="First page of the 2026 SEA Energy Efficiency case study on AI-optimized power generation" width="1500" height="1000" loading="lazy"></div><figcaption>The first page of the 2026 case I wrote on AI-optimized power generation.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/sea-poster.jpg" alt="Poster for the SEA 2026 Case Competition on AI in Sustainability, October 23, 2026" width="1500" height="1000" loading="lazy"></div><figcaption>The SEA 2026 Case Competition, themed AI in Sustainability, held October 23, 2026.</figcaption></figure></div><div class="ctl"><button class="arw prev" aria-label="Previous image">&#8249;</button><div class="dots"></div><button class="arw next" aria-label="Next image">&#8250;</button></div></div>
-        <div>
-          <div class="meta"><span class="status done">Completed</span><span>2026</span></div>
-          <h3>SEA Energy Efficiency Competition</h3>
-          <p class="role">Competitions Operational Director, Sustainable Engineers Association</p>
-          <p>I led operations and technical documentation for the association's 2026 case competition, and wrote its case on AI-optimized power generation.</p>
-          <ul class="tags"><li>Energy efficiency</li><li>Power generation</li><li>Technical writing</li><li>Event operations</li></ul>
-          <details>
-            <summary>More about this project</summary>
-            <div class="more"><h4>The competition</h4>
-<p>An engineering and sustainability case competition run by the Sustainable Engineers Association at the University of Toronto. Student teams receive a case, build a solution and present it to industry judges. The 2026 edition, themed AI in Sustainability, took place on October 23, 2026.</p>
-<h4>The 2026 case</h4>
-<p>Teams design an AI-integrated control system for an Ontario gas plant. More efficiency is the goal, but every gain has to be weighed against safety failsafes and against who is accountable when an automated system makes a call.</p>
-<h4>What I did</h4>
-<ul>
-<li><b>Wrote the case.</b> I authored the case study and the technical documentation teams work from, building on the structure of the previous year's case.</li>
-<li><b>Grounded it in real constraints.</b> The case works within IESO and NERC requirements and the IEC 61508 functional safety standard.</li>
-<li><b>Ran operations.</b> Project coordination, event planning and stakeholder engagement behind the competition.</li>
-</ul>
-<h4>Why it matters</h4>
-<p>Gas plants will keep running during the energy transition. Making them more efficient, safely, is one of the less glamorous ways to cut emissions now.</p></div>
-          </details>
-        </div>
-      </article>
+<section class="life" id="life"><div class="in">
+  <div class="txt"><h2>Outside engineering</h2><p class="res">Soccer, running and a few other things I keep coming back to</p><ul id="likes"></ul></div>
+  <div><figure><img class="shot" src="img/soccer.jpg" alt="The Skule B soccer team in front of a goal" width="640" height="427"></figure>
+    <svg id="pitch" viewBox="0 0 640 320" role="group" aria-label="A small pitch with a ball to kick">
+      <path d="M0 0H80V320H0ZM160 0H240V320H160ZM320 0H400V320H320ZM480 0H560V320H480Z" fill="#54904A"/>
+      <g fill="none" stroke="#EAF1E4" stroke-width="3"><path d="M330 0V320M560 40H440V280H560M560 0V320"/><circle cx="330" cy="160" r="54"/></g>
+      <g fill="none" stroke="#fff" stroke-linejoin="round"><path d="M560 92H622V228H560" stroke-width="6"/><path d="M575 92V228M590 92V228M606 92V228M560 112H622M560 134H622M560 160H622M560 186H622M560 208H622" stroke-width="1" stroke-opacity=".7"/></g>
+      <path id="aim" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+      <g id="ball" role="button" tabindex="0" aria-label="Kick the ball"><circle r="52" fill="transparent"/><g><circle class="ring" r="20" fill="#fff" stroke="#10332B" stroke-width="1.5"/><path d="m0-8 7.600 5.500-2.900 9h-9.400l-2.900-9z" fill="#10332B"/><path d="M0-8V-19M7.600-2.500 18-6M4.700 6.500 11 16M-4.700 6.500-11 16M-7.600-2.500-18-6" stroke="#10332B" stroke-width="1.800"/></g></g>
+    </svg>
+    <p id="kicksay" aria-live="polite">Pull the ball back and let go</p></div>
+</div></section>
 
-      <article class="project" id="greenquest" data-c="energy client">
-        <div class="car " role="group" aria-roledescription="carousel" aria-label="GreenQuest images"><div class="track" tabindex="0"><figure class="slide"><div class="slot"><img src="images/greenquest-pitch.jpg" alt="The GreenQuest team presenting to the judges" width="1500" height="1000" loading="lazy"></div><figcaption>Pitching GreenQuest to the judges.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/greenquest-pilot.jpg" alt="Three-phase GreenQuest pilot plan: deployment, engagement and optimization over six months" width="1500" height="1000" loading="lazy"></div><figcaption>The six-month, three-phase pilot plan.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/greenquest-award.jpg" alt="Receiving the third-place award at CSChE Hack the Case" width="1500" height="1000" loading="lazy"></div><figcaption>Receiving third place at CSChE Hack the Case.</figcaption></figure></div><div class="ctl"><button class="arw prev" aria-label="Previous image">&#8249;</button><div class="dots"></div><button class="arw next" aria-label="Next image">&#8250;</button></div></div>
-        <div>
-          <div class="meta"><span class="status done">Completed</span><span>2026</span></div>
-          <h3>GreenQuest, a campus platform for Scope 3 emissions</h3>
-          <p class="role">CSChE Hack the Case 2026, team of four</p>
-          <p class="result">3rd place, 11 teams</p>
-          <p>A gamified campus app that turns everyday actions, such as cycling to class or sorting waste correctly, into points, streaks and real rewards.</p>
-          <ul class="tags"><li>Scope 3 emissions</li><li>Circular economy</li><li>Feasibility analysis</li><li>Stakeholder mapping</li></ul>
-          <details>
-            <summary>More about this project</summary>
-            <div class="more"><h4>The competition</h4>
-<p>Hack the Case 2026 was the first sustainability hackathon run by the Canadian Society for Chemical Engineering chapter at the University of Toronto. The case came out on a Monday and teams presented the following Sunday to a panel of industry and faculty judges. Eleven teams and more than 40 students took part. It was my first case competition.</p>
-<h4>The problem</h4>
-<p>The University of Toronto has made real progress on its direct emissions, but Scope 3 is a blind spot. Student commuting and improper waste disposal still account for more than 17,000 tonnes of CO₂e a year, and both are driven mostly by individual behaviour.</p>
-<h4>Our answer: GreenQuest</h4>
-<ul>
-<li><b>Active commuting.</b> Earn points for cycling or walking to campus instead of driving.</li>
-<li><b>Waste sorting.</b> Scan a QR code at a waste station to sort correctly and log it on the spot.</li>
-<li><b>Leaderboards.</b> Faculties and residences compete against each other.</li>
-<li><b>Rewards.</b> Redeem points for T-Bucks and campus perks.</li>
-</ul>
-<h4>What I did</h4>
-<p>I led the sustainability and Scope 3 research behind the proposal. We backed the idea with a full implementation plan: stakeholder mapping, a phased pilot, a feasibility analysis, circular-economy integration and a roadmap to scale.</p>
-<h4>Result</h4>
-<p>Third place. <a href="https://chem-eng.utoronto.ca/?p=47093">Read the department's write-up of the competition</a></p>
-<h4>What I took from it</h4>
-<p>Sustainability at scale is not purely a technical challenge. It is a human one. Real change starts when the sustainable choice fits into the life people already have.</p></div>
-          </details>
-        </div>
-      </article>
-
-      <article class="project" id="kpi" data-c="client design">
-        <div class="car " role="group" aria-roledescription="carousel" aria-label="Paramedic dashboard images"><div class="track" tabindex="0"><figure class="slide"><div class="slot"><img src="images/kpi-dashboard.jpg" alt="Main dashboard with eight KPIs for paramedic dispatch"></div><figcaption>The main dashboard: eight KPIs on one screen, with the pending queue and unit availability made most prominent. Sample data.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/kpi-view-calls.jpg" alt="Call volume focused dashboard view"></div><figcaption>Alternative view focused on call volume, with a map of Toronto's six sectors.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/kpi-view-units.jpg" alt="Paramedic and ambulance focused dashboard view"></div><figcaption>Alternative view focused on paramedic and ambulance availability by sector.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/kpi-view-hospitals.jpg" alt="Hospital status focused dashboard view"></div><figcaption>Alternative view focused on the status of all 14 hospitals.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/kpi-showcase.jpg" alt="The five-person KPI dashboard team at the University of Toronto engineering showcase"></div><figcaption>Our team of five at the final showcase.</figcaption></figure></div><div class="ctl"><button class="arw prev" aria-label="Previous image">&#8249;</button><div class="dots"></div><button class="arw next" aria-label="Next image">&#8250;</button></div></div>
-        <div>
-          <div class="meta"><span class="status done">Completed</span><span>2026</span></div>
-          <h3>KPI dashboard for paramedic dispatch</h3>
-          <p class="role">Client project for Toronto Paramedic Services, team of five, Engineering Strategies and Practice</p>
-          <p class="result">1 of 16 teams chosen for the final showcase, from 200 nominated projects</p>
-          <p>A single dashboard, designed around human factors, that helps deputy commanders read dispatch performance at a glance and decide faster.</p>
-          <ul class="tags"><li>Client project</li><li>Requirements analysis</li><li>Pugh analysis</li><li>Human factors</li><li>Eye-tracking test</li><li>Data visualisation</li></ul>
-          <details>
-            <summary>More about this project</summary>
-            <div class="more"><h4>The client and the problem</h4>
-<p>Toronto Paramedic Services is handling more 911 calls while response times rise. Its deputy commanders watch dispatch across too many separate dashboards that are hard to interpret under pressure.</p>
-<h4>The design</h4>
-<ul>
-<li><b>Eight KPIs on one screen</b>, grouped by what a deputy commander needs to know: call demand, paramedics and ambulances, and hospital flow.</li>
-<li><b>Two priority KPIs.</b> The pending queue and unit availability are made the most visually prominent, with corner markers that blink when they need attention.</li>
-<li><b>Three alternative views</b> for when one question dominates: call volume, paramedics and ambulances, or hospital status.</li>
-</ul>
-<h4>The reasoning behind it</h4>
-<p>The layout follows Endsley's model of situational awareness: perceive what is happening, understand it, and project what comes next. We limited how many elements compete for attention, grouped related elements with clear spacing, and removed anything on screen that carried no data.</p>
-<h4>How we tested it</h4>
-<p>We ran an eye-tracking test with volunteers who had not seen the design. Each viewed the dashboard for ten seconds while we measured where their eyes fixed and for how long. Their attention went first to the two priority KPIs, as intended.</p>
-<h4>Result</h4>
-<p>One of 16 teams selected for the final showcase, from 200 nominated projects. We presented to the client in April 2026 and recommended a next round of testing with deputy commanders in their own environment.</p>
-<h4>My part</h4>
-<p>Requirements, functional constraints and stakeholder analysis; comparing concepts with feasibility screening and Pugh analysis; and presenting the team's conclusions and recommendations.</p>
-<p class="fine">Prepared by first-year engineering students at the University of Toronto for the course Engineering Strategies and Practice. It is not a professional engineering design and has not been reviewed by a Professional Engineer.</p></div>
-          </details>
-        </div>
-      </article>
-
-      <article class="project" id="prong" data-c="design">
-        <div class="car " role="group" aria-roledescription="carousel" aria-label="Prong sleeve images"><div class="track" tabindex="0"><figure class="slide"><div class="slot"><img src="images/prong-concepts.jpg" alt="Hand sketches of early charger-retention concepts"></div><figcaption>Early concept sketches: a suction cup with a clip or band, a high-friction band, and a bracket.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/prong-sleeve.jpg" alt="Sketch of silicone sleeves fitted around the prongs of a charger"></div><figcaption>The concept: silicone rubber sleeves around the base of each prong.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/prong-problem.jpg" alt="A charger falling out of a worn wall outlet"></div><figcaption>The problem: a charger slipping out of a worn outlet in a student residence.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/prong-spec.jpg" alt="Technical specification of the silicone prong sleeve"></div><figcaption>Sleeve specification: 7 mm long, 0.40 mm wall, 0.10 mm interference fit.</figcaption></figure><figure class="slide"><div class="slot"><img src="images/prong-test.jpg" alt="Pull test on a loosened outlet with a spring scale"></div><figcaption>Pull test on a deliberately loosened outlet, using a spring scale.</figcaption></figure></div><div class="ctl"><button class="arw prev" aria-label="Previous image">&#8249;</button><div class="dots"></div><button class="arw next" aria-label="Next image">&#8250;</button></div></div>
-        <div>
-          <div class="meta"><span class="status done">Completed</span><span>2025</span></div>
-          <h3>Prong sleeves for NEMA 5-15R receptacles</h3>
-          <p class="role">Praxis I design project, team of four, University of Toronto</p>
-          <p class="result">Withdrawal force raised from about 12 N to about 22 N in testing</p>
-          <p>A small silicone sleeve that slides onto the prongs of a charger so it stops falling out of worn wall outlets, with no change to the outlet.</p>
-          <ul class="tags"><li>Mechanical design</li><li>Material selection</li><li>Prototyping</li><li>Force testing</li><li>CSA and NEMA standards</li></ul>
-          <details>
-            <summary>More about this project</summary>
-            <div class="more"><h4>The problem</h4>
-<p>In residences and study spaces, heavily used outlets lose their grip and chargers slip out mid-charge. The standard outlet here is the NEMA 5-15R; as its internal contacts wear, the force holding a plug in place drops.</p>
-<h4>Requirements</h4>
-<p>We wrote requirements across safety, retention, ease of use and portability, each tied to a standard or a measured need. The key ones:</p>
-<ul>
-<li>Raise withdrawal force by at least 30 percent and reach 13 N, the threshold in CSA C22.2 No. 42-10.</li>
-<li>Stay removable by hand, with no more than 52 N of pull.</li>
-<li>Fit standard plug geometry (ANSI/NEMA WD 6) without blocking the neighbouring outlet.</li>
-<li>Stay on the charger in a bag, with no tools and no bulk.</li>
-</ul>
-<h4>Alternatives</h4>
-<p>We generated concepts with brainwriting, random input and a morph chart, then built and compared five: a dummy ground prong, a suction cup, a clamp, a bracket and the sleeve.</p>
-<h4>What testing showed</h4>
-<p>We loosened a new outlet by hand to imitate a worn one and measured pull-out force with a spring scale. The finding that shaped the design: plugs come out because they slip straight out, not because they tip. That ruled out the bracket and every other support-style idea.</p>
-<ul>
-<li><b>Sleeve:</b> withdrawal force went from about 12 N without it to about 22 N with it.</li>
-<li><b>Clamp and suction cup:</b> held harder still, at roughly 31 N and 40 N, but were bulky, harder to release and snagged in a bag.</li>
-</ul>
-<h4>The decision</h4>
-<p>A Pugh chart against all criteria put the sleeve ahead: enough retention, easy release, and small enough to stay on the charger. We chose silicone rubber because it insulates, flexes for a friction fit and holds its properties with heat. The final sleeve is 7 mm long with a 0.40 mm wall.</p>
-<h4>Limits</h4>
-<p>The scale reads to about 2 N and we tested a small number of chargers on one outlet, so the numbers are indicative. The differences between concepts were much larger than that uncertainty.</p></div>
-          </details>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="design-lab" class="lab">
-    <div class="wrap">
-      <div class="meta"><span class="status ongoing">Ongoing</span><span>Fall 2026</span></div>
-      <h2>Design lab: product dissections in SolidWorks</h2>
-      <p class="lede">In MIE243, the University of Toronto's mechanical engineering design course, my team takes real products apart, measures them and rebuilds their mechanisms in SolidWorks. The later ones add a redesign.</p>
-      <div class="car lab-car" role="group" aria-roledescription="carousel" aria-label="Product dissections"><div class="track" tabindex="0"><div class="slide labslide"><div class="slot wide"><img src="images/lab-jigsaw.jpg" alt="SolidWorks drawing of the 46-tooth helical gear from the jigsaw"></div><div class="labtext"><p class="kick">Dissection 2, jigsaw</p><h3>Turning rotation into a cutting stroke</h3><p>The gear and pin that convert the motor's rotation into the blade's up-and-down motion. We took the jigsaw apart, measured the mechanism and rebuilt it in SolidWorks.</p><ul><li>Model dimensionally accurate to our measurements</li><li>2-D drawings that explain how the mechanism works</li></ul></div></div><div class="slide labslide"><div class="slot wide"><img src="images/lab-can-opener.jpg" alt="Exploded SolidWorks drawing of the can opener gear train with its bill of materials"></div><div class="labtext"><p class="kick">Dissection 3, can opener</p><h3>A gear train, then a stronger one</h3><p>The full gear train from input to output, with its shafts and the housing wall that holds them. The brief then asks for a redesign: 25 to 50 percent more output torque in roughly the same space.</p><ul><li>Original gear train as an assembly</li><li>Modified train with working gear mates</li><li>Drawings a fellow engineer could build from</li></ul></div></div><div class="slide labslide"><div class="slot wide"><img src="images/lab-screwdriver.jpg" alt="SolidWorks models of the screwdriver: assembly, case, sun gear, planet carrier, lower carrier and bit holder"></div><div class="labtext"><p class="kick">Dissection 4, screwdriver</p><h3>A planetary gear set with a lock</h3><p>Sun gear on the motor, planet gears on their carriers, and a ring gear in the housing, all on one axis. The brief adds a design task: a button that locks the output shaft in place.</p><ul><li>Complete planetary gear train assembly</li><li>Added locking mechanism with its own drawings</li></ul></div></div></div><div class="ctl"><button class="arw prev" aria-label="Previous dissection">&#8249;</button><div class="dots"></div><button class="arw next" aria-label="Next dissection">&#8250;</button></div></div>
-      <div class="also">
-        <div>
-          <h3>Also in this course: a suspension and brake teaching platform</h3>
-          <p class="role">Term design project, team of four, in progress</p>
-        </div>
-        <div>
-          <p>A compact, low-cost classroom demonstrator that lets students see a suspension and a brake working: a 1/5-scale double-wishbone suspension module with an integrated disc brake and a powered wheel.</p>
-          <details>
-            <summary>More about this project</summary>
-            <div class="more">
-              <h4>Where it stands</h4>
-              <p>The team is comparing three candidate concepts against engineering specifications before committing to one: a single wheel on a roller, a two-wheel driven front axle, and two suspended wheels on a moving belt.</p>
-              <h4>My part</h4>
-              <ul><li>Lead the research on the wheel.</li><li>Draft the engineering specifications used to compare the concepts.</li></ul>
-              <h4>Design priorities</h4>
-              <p>Low cost, compact, safe, repairable, easy to manufacture, and above all educational.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap">
-      <h2>Where engineering meets sustainability</h2>
-      <div class="about">
-        <div class="text">
-          <p class="big">I don't see sustainability as a side interest to engineering. For me it is one of engineering's most important purposes.</p>
-          <p>That idea started on foot. Hiking through the Sierra Sur in Oaxaca, Mexico, I met communities living in deep connection with the land around them. It changed how I think about progress. The best solution is not always the most technically efficient one. It is the one that respects people, culture and the land at the same time.</p>
-          <p>That is what I look for in my work: energy systems, resource efficiency, waste reduction, and infrastructure that supports a community without exhausting what surrounds it. I am most interested in sustainable energy and in projects that make sustainable behaviour easy to adopt at scale.</p>
-          <p>I want to be an engineer whose work is technically strong and ethically thoughtful, whether that happens in industry, consulting, research or public projects.</p>
-        </div>
-        <div class="pics">
-          <figure class="slot wide"><img src="images/oaxaca.jpg" alt="The Sierra Sur mountains in Oaxaca, Mexico"></figure>
-          <div class="two mix">
-            <figure class="slot tall"><img src="images/emiliano.jpg" alt="Emiliano Rioja Kuri Kassis"></figure>
-            <figure class="slot fill"><img src="images/soccer.jpg" alt="The Skule B intramural soccer team, Division 1"></figure>
-          </div>
-        </div>
-      </div>
-      <div class="beyond">
-        <div><b>Mexican Students Association</b><span>Operational Director. I helped set up operations for a newly established student group.</span></div>
-        <div><b>UofT Sky Garden</b><span>Volunteer on the rooftop garden: planting, harvesting and maintenance.</span></div>
-        <div><b>Skule B, Division 1 soccer</b><span>Intramural soccer since 2025. Teamwork, accountability and performing under pressure.</span></div>
-        <div><b>Teaching</b><span>Taught history and mathematics to 45 fifth-grade students through games and puzzles.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="wrap">
-      <h2>Experience and education</h2>
-      <p class="lede">Where I have worked, led and volunteered.</p>
-      <div class="cols">
-        <ol class="timeline">
-          <li class="now"><b>Sustainable Engineers Association</b><span class="where">Competitions Operational Director, 2026 to present</span><p>Lead operations and technical documentation for the SEA Energy Efficiency Competition. <a href="#sea">See the project</a></p></li>
-          <li class="now"><b>UTWind</b><span class="where">3D Printing and Manufacturing subteam, 2025 to present</span><p>Finite element analysis of blade parts, fabrication and outreach. <a href="#utwind">See the project</a></p></li>
-          <li class="now"><b>Mexican Students Association</b><span class="where">Operational Director, University of Toronto</span><p>Coordinate operations for a newly established student group.</p></li>
-          <li><b>Actinver, Mexico City</b><span class="where">Assistant and intern, Global Markets and Treasury Office</span><p>Supported middle-office and treasury operations, with exposure to trading desks, currencies, funds and international exchanges.</p></li>
-        </ol>
-        <ol class="timeline">
-          <li class="now"><b>University of Toronto</b><span class="where">BASc, Mechanical Engineering + PEY Co-op, expected spring 2030</span><p>Coursework in thermodynamics, materials science, mechanical engineering design, probability and statistics, and engineering analysis.</p></li>
-          <li><b>Ontario Geothermal Association Conference</b><span class="where">Event volunteer</span><p>Ran registration, booth setup and event support, and met professionals from across the energy sector.</p></li>
-          <li class="now"><b>UofT Sky Garden</b><span class="where">Volunteer</span><p>Planting, harvesting, garden maintenance and community sustainability activities.</p></li>
-          <li><b>Volunteer instructor</b><span class="where">History and mathematics, 45 fifth-grade students</span><p>Designed interactive lessons with games, riddles and puzzles.</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <p class="lede">Each one links to where I used it.</p>
-      <dl class="skills">
-        <dt>CAD and simulation</dt><dd>SolidWorks, ANSYS (finite element analysis), FDM 3D printing, prototyping and testing<small>Used in <a href="#utwind">UTWind</a>, the <a href="#design-lab">design lab</a> and the <a href="#prong">prong sleeves</a></small></dd>
-        <dt>Sustainability</dt><dd>Scope 3 emissions, circular economy, energy efficiency<small>Used in <a href="#greenquest">GreenQuest</a> and the <a href="#sea">SEA competition</a></small></dd>
-        <dt>Consulting methods</dt><dd>Requirements, feasibility, Pugh and stakeholder analysis; technical writing; project coordination<small>Used in the <a href="#kpi">paramedic dashboard</a> and <a href="#greenquest">GreenQuest</a></small></dd>
-        <dt>Data and analysis</dt><dd>Python, MATLAB (MathWorks Onramp), Minitab, Excel, Google Workspace</dd>
-        <dt>Languages</dt><dd>Spanish (native), English (fluent), French (B1 certified)</dd>
-      </dl>
-    </div>
-  </section>
+<section class="end" id="contact"><div class="in">
+  <div class="talk"><h2>Let’s talk about summer 2027</h2><p class="res">May to August, 12 to 16 weeks, in energy, sustainability or engineering consulting. Toronto first, open across Canada.</p><div class="acts"><a class="btn" href="mailto:emi.rioja@mail.utoronto.ca">emi.rioja@mail.utoronto.ca</a><a class="btn two" href="https://www.linkedin.com/in/emiliano-rioja-kuri-kassis-661788330">LinkedIn</a><a class="btn two" href="https://rio12-eng.github.io/Emiliano_Rioja_CV.pdf">CV</a></div></div>
+  <img src="img/emiliano.jpg" alt="Emiliano Rioja" width="500" height="625">
+</div></section>
 </main>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p>I'm looking for internships in energy, sustainability and engineering consulting. Email is the fastest way to reach me.</p>
-    <div class="actions">
-      <a class="btn fill" href="mailto:emi.rioja@mail.utoronto.ca">emi.rioja@mail.utoronto.ca</a>
-      <a class="btn" href="https://www.linkedin.com/in/emiliano-rioja-kuri-kassis-661788330">LinkedIn</a>
-      <a class="btn" href="https://github.com/Rio12-eng">GitHub</a>
-      <a class="btn" href="Emiliano_Rioja_CV.pdf">Download CV</a>
-    </div>
-  </div>
-</section>
-<footer><div class="wrap"><span>Emiliano Rioja Kuri Kassis, Toronto, Canada</span><a href="#top">Back to top</a></div></footer>
-
-<script>
-// image slots: show the photo if the file exists, otherwise the placeholder
-document.querySelectorAll('.slot img').forEach(function(img){
-  var slot=img.parentElement;
-  function miss(){slot.classList.add('empty');var sl=slot.closest('figure.slide');if(sl)sl.classList.add('gone');if(window.rebuildCars)rebuildCars()}
-  img.addEventListener('error',miss);
-  if(img.complete&&img.naturalWidth===0)miss();
-});
-
-// carousels
-document.querySelectorAll('.car').forEach(function(car){
-  var track=car.querySelector('.track'),dots=car.querySelector('.dots'),prev=car.querySelector('.prev'),next=car.querySelector('.next');
-  function slides(){return Array.prototype.filter.call(track.children,function(s){return getComputedStyle(s).display!=='none'})}
-  function index(){return Math.round(track.scrollLeft/track.clientWidth)}
-  function go(i){track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
-  function sync(){var i=index(),n=slides().length;
-    Array.prototype.forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
-    prev.disabled=i<=0;next.disabled=i>=n-1}
-  function build(){var n=slides().length;dots.innerHTML='';
-    car.classList.toggle('single',n<2);car.style.display=n?'':'none';
-    for(var k=0;k<n;k++){(function(k){var d=document.createElement('button');d.setAttribute('aria-label','Image '+(k+1)+' of '+n);d.addEventListener('click',function(){go(k)});dots.appendChild(d)})(k)}
-    sync()}
-  prev.addEventListener('click',function(){go(index()-1)});
-  next.addEventListener('click',function(){go(index()+1)});
-  track.addEventListener('scroll',function(){window.requestAnimationFrame(sync)});
-  track.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(index()+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(index()-1);e.preventDefault()}});
-  car._build=build;build();
-});
-function rebuildCars(){document.querySelectorAll('.car').forEach(function(c){if(c._build)c._build()})}
-window.addEventListener('load',rebuildCars);
-// project filters
-var chips=document.querySelectorAll('.chip'),projects=document.querySelectorAll('.project');
-function applyFilter(f){
-  chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false')});
-  projects.forEach(function(p){p.hidden=!(f==='all'||p.dataset.c.split(' ').indexOf(f)>-1)});
-}
-chips.forEach(function(c){c.addEventListener('click',function(){applyFilter(c.dataset.f)})});
-// links to a project: clear the filter and open its detail
-document.querySelectorAll('a[href^="#"]').forEach(function(a){
-  a.addEventListener('click',function(){
-    var t=document.querySelector(a.getAttribute('href'));
-    if(t&&t.classList.contains('project')){applyFilter('all');var d=t.querySelector('details');if(d)d.open=true}
-  });
-});
-// highlight the current section in the nav
-var links=document.querySelectorAll('#nav a[href^="#"]');
-if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)});
-    });
-  },{rootMargin:'-40% 0px -55% 0px'});
-  ['projects','design-lab','about','experience','skills','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
-}
-// gentle depth on the landscape
-var layers=document.querySelectorAll('.layer');
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  document.querySelector('.hero').addEventListener('pointermove',function(e){
-    var x=(e.clientX/window.innerWidth-.5);
-    layers.forEach(function(l){l.style.transform='translateX('+(-x*l.dataset.depth)+'px)'});
-  });
-}
-</script>
+<dialog id="brief" aria-labelledby="brieftitle"><div class="top"><button class="btn two" id="briefclose">Close</button></div><article class="sheet"><h2 id="brieftitle"></h2><p id="briefby"></p><div id="briefbody"></div></article></dialog>
+<script type="module" src="app.js"></script>
 </body>
 </html>
